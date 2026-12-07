@@ -9,5 +9,34 @@
   "harness_revision": "66556b0dfdcccd410e160362aab8b2c16217be07",
   "repository": "lean4human/L4H-20261207-135054-8175-FormentiKamilyaRESOCA115Question1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every positive multiple p of 3 occur as the least period of a finite configuration of RESOCA 115 on the integer line?",
+          "title": "Formenti–Kamilya Question 1 on reversible elementary second-order cellular automaton 115 (which multiples of 3 are least periods?)",
+          "value": "The question distinguishes the necessary divisibility condition in Lemma 1 from a characterization of the least periods realized by finite configurations."
+        },
+        "zh": {
+          "statement": "在整数格上，可逆初等二阶元胞自动机 115 是否对每个正的 3 的倍数 p 都有一个最小周期为 p 的有限配置？",
+          "title": "Formenti–Kamilya 关于可逆初等二阶元胞自动机 115 的问题 1（三的正倍数能否都成为最小周期）",
+          "value": "原文引理 1 给出周期被 3 整除的必要条件。本题询问它能否完整刻画有限配置能实现的最小周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Enrico Formenti",
+          "Supreeti Kamilya"
+        ],
+        "locator": "EPTCS 445 (2026), §3, Question 1, printed p. 97, restated as Question 1* on p. 98, arXiv:2606.13159v1.",
+        "path": "README.md",
+        "prior_credit": "Formenti and Kamilya established the divisibility condition in Lemma 1 and asked whether its converse holds. The cited formal reference excludes least period nine for finite initial configurations on the integer line.",
+        "revision": "b7e7f0c4a8a5e94d509b7433342cee7d1c11045e",
+        "sha256": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9"
+      },
+      "state": "preparing",
+      "target_digest": "72396fbd1fd13d6a45e20992491068426cd2420989f89388417ac44f3bcb8930"
+    }
+  }
 }
