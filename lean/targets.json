@@ -24,6 +24,30 @@
           "value": "原文引理 1 给出周期被 3 整除的必要条件。本题询问它能否完整刻画有限配置能实现的最小周期。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero time is excluded. The zero initial state is allowed and cycles through three uniform states. Finite support is an initial condition only.",
+        "correspondence": {
+          "conclusion": "Some finite state returns at time p and fails to return at every positive earlier time.",
+          "correspondence": "The iterated function is the paper's global update. The two-layer witness may depend on p. Finite union support enforces finite support of each layer. Return and minimality use equality of the entire pair.",
+          "definitions": "Equation (1) updates the past layer to the current one and XORs the old past cell with rule 115. The Boolean expression for the three current neighbors gives the table 0,1,1,1,0,0,1,1 in descending binary neighborhood order.",
+          "hypotheses": "p is positive and divisible by three. Each configuration lives on the integer line and both initial layers have finite support.",
+          "reviewer": "site-review-4PVsUzKulEQjhOiIXWjW9MlUtuBi5GcBx18J0txIFt0",
+          "scope": "Question 1* defines H by 3k being a least period, so H contains every positive integer exactly when Question 1 holds.",
+          "source_statement": "Question 1 asks whether every positive multiple of three occurs as a least period for some finite two-layer initial configuration."
+        },
+        "dependencies": "The frozen target imports Mathlib. It uses integer arithmetic and functions, Bool.xor, Set.Finite and Function.iterate.",
+        "domains": "Time and periods use natural numbers. Space is the whole integer line and states have two Boolean layers.",
+        "evidence": {
+          "audit_sha256": "c4a446f23edfe255b656554c333df8cd1a308a455cee5ef4d869d543fabfbdad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0712a22fc58a914d8396032a8b10a130f9692b5c81ffe1a4f8d03292b1bb7aa6"
+        },
+        "nonvacuity": "Three is a positive multiple witnessed by the zero configuration. Nine also satisfies the quantified arithmetic conditions.",
+        "preparer": "site-publication-b7e7f0c4a8a5e94d509b7433342cee7d1c11045e",
+        "reviewer": "site-review-4PVsUzKulEQjhOiIXWjW9MlUtuBi5GcBx18J0txIFt0",
+        "source_sha256": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9",
+        "target_digest": "72396fbd1fd13d6a45e20992491068426cd2420989f89388417ac44f3bcb8930"
+      },
       "source": {
         "authors": [
           "Enrico Formenti",
@@ -35,7 +59,7 @@
         "revision": "b7e7f0c4a8a5e94d509b7433342cee7d1c11045e",
         "sha256": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72396fbd1fd13d6a45e20992491068426cd2420989f89388417ac44f3bcb8930"
     }
   }

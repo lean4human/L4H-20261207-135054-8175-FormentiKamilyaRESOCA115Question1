@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Integer indices i−1 and i+1 remain on the infinite line. The 000 neighborhood outputs 1.",
+      "clause": "local-rule",
+      "conclusion": "The next state copies the second component and applies XOR to each past bit and rule-115 output.",
+      "definitions": "The local rule negates the center bit or takes left AND NOT right. For 111,110,101,100,011,010,001,000 its values are 0,1,1,1,0,0,1,1 as in Table 1.",
+      "dependencies": "Products, Bool.xor and integer arithmetic implement equation (1).",
+      "hypotheses": "The past layer occupies the first component, the current layer the second.",
+      "nonvacuity": "For two zero layers one step yields a zero past layer and an all-true current layer.",
+      "quantifiers": "The spatial update applies at every i in ℤ, within an ordinary function on the full line.",
+      "scope_and_credit": "Equation (1) and Table 1 in the authors’ paper fix the update.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero satisfies divisibility but is excluded by positivity.",
+      "clause": "period-domain",
+      "conclusion": "The period-to-configuration direction is the converse to the authors’ necessary condition.",
+      "definitions": "The term 3 ∣ p expresses divisibility by three.",
+      "dependencies": "Nat positivity and divisibility are standard Mathlib operations.",
+      "hypotheses": "The source period is positive, captured by 0 < p.",
+      "nonvacuity": "The domain contains 3, 6 and 9.",
+      "quantifiers": "∀ p ranges over all natural periods that satisfy both arithmetic implications.",
+      "scope_and_credit": "Question 1 on p. 97 and its reformulation Question 1* on p. 98 give a single question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty support and a finite nonempty support in just one layer are both included.",
+      "clause": "finite-state",
+      "conclusion": "The particular witness used for least period has finite union support.",
+      "definitions": "The support union consists of precisely those integer positions true in at least one initial layer.",
+      "dependencies": "Mathlib Set.Finite on ℤ and ordinary product projections implement the condition.",
+      "hypotheses": "Only the initial pair must be finite, by §2.1.",
+      "nonvacuity": "The pair of all-false functions has empty support.",
+      "quantifiers": "There exists one pair of Boolean-valued integer functions for each admissible p.",
+      "scope_and_credit": "The source defines a pair as finite exactly when both components are finite, equivalent to finite union.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fixed earlier return at 3 excludes least period 9 even if return at 9 occurs.",
+      "clause": "least-period",
+      "conclusion": "Equality at p and inequality at every earlier positive time give exactly least period p.",
+      "definitions": "step^[p] denotes p-fold iteration of the global two-layer evolution.",
+      "dependencies": "Function.iterate and equality on products of integer functions express a global state return.",
+      "hypotheses": "Only positive earlier integer times matter for a least period.",
+      "nonvacuity": "The all-zero initial pair has least period 3 under the three homogeneous phases.",
+      "quantifiers": "The same state s returns at p and every q with 0 < q < p is tested for an earlier return.",
+      "scope_and_credit": "The §3 definition of period uses the smallest return time, which rules out arbitrary multiples of a return time.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0712a22fc58a914d8396032a8b10a130f9692b5c81ffe1a4f8d03292b1bb7aa6",
+  "repository": "lean4human/L4H-20261207-135054-8175-FormentiKamilyaRESOCA115Question1",
+  "reviewer_operation": "site-review-4PVsUzKulEQjhOiIXWjW9MlUtuBi5GcBx18J0txIFt0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the frozen README and Target.lean against equation (1), Table 1 and §3 of the paper. The local truth table, global update, two finite initial layers, positive multiples of three, full-line spatial domain and requirement of a least period all agree. Q1* is the equivalent restatement on the next page.",
+  "source_digest": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9",
+  "target_id": "proposition"
+}
