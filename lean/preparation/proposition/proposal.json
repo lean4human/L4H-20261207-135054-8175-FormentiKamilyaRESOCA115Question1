@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "One step maps (b,c) to (c,d)",
+      "id": "local-rule",
+      "lean_fragment": "fun s => (s.2, fun i => Bool.xor (s.1 i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive multiple p of 3",
+      "id": "period-domain",
+      "lean_fragment": "∀ p : ℕ, 0 < p → 3 ∣ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The union of their initial supports is finite.",
+      "id": "finite-state",
+      "lean_fragment": "Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A least period p requires return at p and no return at any integer q with 0 < q < p.",
+      "id": "least-period",
+      "lean_fragment": "step^[p] s = s ∧ ∀ q : ℕ, 0 < q → q < p → step^[q] s ≠ s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7e7f0c4a8a5e94d509b7433342cee7d1c11045e",
+  "reading": {
+    "en": {
+      "contribution": "Records the positive universal statement so the site can verify either direction; the fixed formal reference excludes nine.",
+      "credit": "Formenti and Kamilya asked this in Question 1 and restated it in Question 1*. Their Lemma 1 proves necessity.",
+      "motivation": "Lemma 1 forces a least period to be a multiple of three. The converse would characterize every period.",
+      "statement": "Does every positive multiple p of 3 occur as the least period of a finite configuration of RESOCA 115 on the integer line?",
+      "title": "Formenti–Kamilya Question 1 on reversible elementary second-order cellular automaton 115 (which multiples of 3 are least periods?)"
+    },
+    "zh": {
+      "contribution": "登记原文的全称命题，供站内验证该命题或其否定。固定文献中可引用的反例是 9。",
+      "credit": "Formenti 和 Kamilya 在问题 1 中提问，又在问题 1* 中重述。必要条件见两位作者的引理 1。",
+      "motivation": "引理 1 证明每个最小周期都是 3 的倍数。其逆命题若成立，就能刻画全部周期。",
+      "statement": "在整数格上，可逆初等二阶元胞自动机 115 是否对每个正的 3 的倍数 p 都有一个最小周期为 p 的有限配置？",
+      "title": "Formenti–Kamilya 关于可逆初等二阶元胞自动机 115 的问题 1（三的正倍数能否都成为最小周期）"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-135054-8175-FormentiKamilyaRESOCA115Question1",
+  "review_scope": {
+    "boundary_cases": "Zero time is excluded. The zero initial state is allowed and cycles through three uniform states. Finite support is an initial condition only.",
+    "correspondence": {
+      "conclusion": "Some finite state returns at time p and fails to return at every positive earlier time.",
+      "correspondence": "The iterated function is the paper's global update. The two-layer witness may depend on p. Finite union support enforces finite support of each layer. Return and minimality use equality of the entire pair.",
+      "definitions": "Equation (1) updates the past layer to the current one and XORs the old past cell with rule 115. The Boolean expression for the three current neighbors gives the table 0,1,1,1,0,0,1,1 in descending binary neighborhood order.",
+      "hypotheses": "p is positive and divisible by three. Each configuration lives on the integer line and both initial layers have finite support.",
+      "reviewer": "site-review-4PVsUzKulEQjhOiIXWjW9MlUtuBi5GcBx18J0txIFt0",
+      "scope": "Question 1* defines H by 3k being a least period, so H contains every positive integer exactly when Question 1 holds.",
+      "source_statement": "Question 1 asks whether every positive multiple of three occurs as a least period for some finite two-layer initial configuration."
+    },
+    "dependencies": "The frozen target imports Mathlib. It uses integer arithmetic and functions, Bool.xor, Set.Finite and Function.iterate.",
+    "domains": "Time and periods use natural numbers. Space is the whole integer line and states have two Boolean layers.",
+    "nonvacuity": "Three is a positive multiple witnessed by the zero configuration. Nine also satisfies the quantified arithmetic conditions.",
+    "preparer": "site-publication-b7e7f0c4a8a5e94d509b7433342cee7d1c11045e",
+    "reviewer": "site-review-4PVsUzKulEQjhOiIXWjW9MlUtuBi5GcBx18J0txIFt0",
+    "source_sha256": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9",
+    "target_digest": "72396fbd1fd13d6a45e20992491068426cd2420989f89388417ac44f3bcb8930"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Enrico Formenti",
+      "Supreeti Kamilya"
+    ],
+    "locator": "EPTCS 445 (2026), §3, Question 1, printed p. 97, restated as Question 1* on p. 98, arXiv:2606.13159v1.",
+    "path": "README.md",
+    "prior_credit": "Formenti and Kamilya established the divisibility condition in Lemma 1 and asked whether its converse holds. The cited formal reference excludes least period nine for finite initial configurations on the integer line.",
+    "revision": "b7e7f0c4a8a5e94d509b7433342cee7d1c11045e",
+    "sha256": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9"
+  },
+  "source_digest": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9",
+  "sources": {
+    "README.md": {
+      "sha256": "33d14913776e4cfa4a4250ce0dc191bcb68b0b4e0e8c397e27e54df2bd0f74b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet step : ((ℤ → Bool) × (ℤ → Bool)) → ((ℤ → Bool) × (ℤ → Bool)) :=\n  fun s => (s.2, fun i => Bool.xor (s.1 i)\n    (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))\n∀ p : ℕ, 0 < p → 3 ∣ p →\n  ∃ s : (ℤ → Bool) × (ℤ → Bool),\n    Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true} ∧\n    step^[p] s = s ∧ ∀ q : ℕ, 0 < q → q < p → step^[q] s ≠ s\n)\n",
+    "state": "preparing",
+    "target_digest": "72396fbd1fd13d6a45e20992491068426cd2420989f89388417ac44f3bcb8930"
+  },
+  "target_id": "proposition"
+}
